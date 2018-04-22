@@ -41,13 +41,12 @@ has a "Tags" row with keywords for frequent searches. The overall tags list is:
 + allocation
 + ARC
 + checksum
-+ checksums
 + compression
 + CPU
 + dbuf_cache
 + debug
 + dedup
-+ delays
++ delay
 + delete
 + discard
 + disks
@@ -57,7 +56,9 @@ has a "Tags" row with keywords for frequent searches. The overall tags list is:
 + HDD
 + import
 + L2ARC
++ memory
 + metadata
++ metaslab
 + mirror
 + MMP
 + prefetch
@@ -69,12 +70,16 @@ has a "Tags" row with keywords for frequent searches. The overall tags list is:
 + snapshot
 + SPA
 + SSD
++ vdev
 + vdev_cache
 + volume
 + write_throttle
 + zed
 + ZIL
 + ZIO_scheduler
+
+Thesaurus:
++ zvol: alternative name for volume
 
 #### ignore_hole_birth
 When set, the hole_birth optimization will not be used and all holes will
@@ -187,7 +192,7 @@ Disables writing prefetched, but unused, buffers to cache devices.
 
 | l2arc_noprefetch | Notes
 |---|---
-| Tags | ARC, L2ARC
+| Tags | ARC, L2ARC, prefetch
 | When to change | 
 | Data Type | boolean
 | Range | 0=write prefetched but unused buffers to cache devices, 1=do not write prefetched but unused buffers to cache devices
@@ -256,7 +261,7 @@ If there is only one top-level vdev, this tunable is not used.
 
 | metaslab_aliquot | Notes
 |---|---
-| Tags | allocation
+| Tags | allocation, metaslab, vdev
 | When to change | If write performance increases as devices more efficiently write larger, contiguous blocks
 | Data Type | uint64
 | Units | bytes
@@ -274,7 +279,7 @@ new top-level vdev to get a larger portion of new allocations.
 
 | metaslab_bias_enabled | Notes
 |---|---
-| Tags | allocation
+| Tags | allocation, metaslab, vdev
 | When to change | If a new top-level vdev is added and you do not want to bias new allocations to the new top-level vdev
 | Data Type | boolean
 | Range | 0=spread evenly across top-level vdevs, 1=bias spread to favor less full top-level vdevs
@@ -293,7 +298,7 @@ metaslab_fragmentation_factor_enabled is ignored.
 
 | zfs_metaslab_segment_weight_enabled | Notes
 |---|---
-| Tags | allocation
+| Tags | allocation, metaslab
 | When to change | When testing allocation and fragmentation
 | Data Type | boolean
 | Range | 0=do not consider metaslab fragmentation, 1=avoid metaslabs where free space is highly fragmented
@@ -309,7 +314,7 @@ worth of free space buckets have been exhausted.
 
 | zfs_metaslab_switch_threshold | Notes
 |---|---
-| Tags | allocation
+| Tags | allocation, metaslab
 | When to change | When testing allocation and fragmentation
 | Data Type | uint64
 | Units | free spaces
@@ -331,7 +336,7 @@ Enabling metaslab_debug_load can increase pool import time.
 
 | metaslab_debug_load | Notes
 |---|---
-| Tags | allocation
+| Tags | allocation, memory, metaslab
 | When to change | When RAM is plentiful and pool import time is not a consideration
 | Data Type | boolean
 | Range | 0=do not load all metaslab info at pool import, 1=dynamically load metaslab info as needed
@@ -353,7 +358,7 @@ Enabling metaslab_debug_load consumes RAM that would otherwise be freed.
 
 | metaslab_debug_unload | Notes
 |---|---
-| Tags | allocation
+| Tags | allocation, memory, metaslab
 | When to change | When RAM is plentiful and the penalty for dynamically reloading metaslab info from the pool is high
 | Data Type | boolean
 | Range | 0=dynamically unload metaslab info, 1=unload metaslab info only upon pool export
@@ -369,7 +374,7 @@ metaslab_fragmentation_factor_enabled is ignored.
 
 | metaslab_fragmentation_factor_enabled | Notes
 |---|---
-| Tags | allocation
+| Tags | allocation, metaslab
 | When to change | To test metaslab fragmentation
 | Data Type | boolean
 | Range | 0=do not consider metaslab free space fragmentation, 1=try to avoid fragmented metaslabs
@@ -383,7 +388,7 @@ this number of metaslabs.
 
 | metaslabs_per_vdev | Notes
 |---|---
-| Tags | allocation
+| Tags | allocation, metaslab, vdev
 | When to change | When testing metaslab allocation
 | Data Type | uint64
 | Units | metaslabs
@@ -397,7 +402,7 @@ Enable metaslab group preloading. Each top-level vdev has a metaslab group. By d
 
 | metaslab_preload_enabled | Notes
 |---|---
-| Tags | allocation
+| Tags | allocation, metaslab
 | When to change | When testing metaslab allocation
 | Data Type | boolean
 | Range | 0=do not preload metaslab info, 1=preload up to 3 metaslabs
@@ -422,7 +427,7 @@ a block device in sysfs by observing /sys/block/DISK_NAME/queue/rotational
 
 | metaslab_lba_weighting_enabled | Notes
 |---|---
-| Tags | allocation
+| Tags | allocation, metaslab
 | When to change | disable if using only SSDs and version v0.6.4 or earlier
 | Data Type | boolean
 | Range | 0=do not use LBA weighting, 1=use LBA weighting
@@ -471,7 +476,7 @@ typically not prepared to deal with such failures and can misbehave.
 
 | spa_asize_inflation | Notes
 |---|---
-| Tags | allocation
+| Tags | allocation, SPA
 | When to change | If the allocation requirements for the workload are well known and quotas are used
 | Data Type | uint64
 | Units | unit
@@ -489,7 +494,7 @@ blocks. See also spa_load_verify_metadata.
 
 | spa_load_verify_data | Notes
 |---|---
-| Tags | allocation
+| Tags | allocation, SPA
 | When to change | At the risk of data integrity, to speed extreme import of large pool 
 | Data Type | boolean
 | Range | 0=do not verify data upon pool import, 1=verify pool data upon import
@@ -541,7 +546,7 @@ The minimum SPA slop space is limited to 128MiB.
 
 | spa_slop_shift | Notes
 |---|---
-| Tags | allocation
+| Tags | allocation, SPA
 | When to change | For large pools, when 3.2% may be too conservative and more usable space is desired, consider increasing spa_slop_shift
 | Data Type | int
 | Units | shift
@@ -675,7 +680,7 @@ approximately 1 MiB of hash table per 1 GiB of physical memory with
 
 | zfs_arc_average_blocksize | Notes
 |---|---
-| Tags | ARC
+| Tags | ARC, memory
 | When to change | For workloads where the known average blocksize is larger, increasing zfs_arc_average_blocksize can reduce memory usage
 | Data Type | int
 | Units | bytes
@@ -709,7 +714,7 @@ If zfs_arc_grow_retry = 0, the internal default of 5 seconds is used.
 
 | zfs_arc_grow_retry | Notes
 |---|---
-| Tags | ARC
+| Tags | ARC, memory
 | When to change | TBD
 | Data Type | int
 | Units | seconds
@@ -728,7 +733,7 @@ can indicate throttle activity.
 
 | zfs_arc_lotsfree_percent | Notes
 |---|---
-| Tags | ARC
+| Tags | ARC, memory
 | When to change | TBD
 | Data Type | int
 | Units | percent
@@ -747,7 +752,7 @@ the ARC to shrink without memory pressure to induce shrinking.
 
 | zfs_arc_max | Notes
 |---|---
-| Tags | ARC
+| Tags | ARC, memory
 | When to change | Reduce if ARC competes too much with other applications, increase if ZFS is the primary application and can use more RAM 
 | Data Type | uint64
 | Units | bytes
@@ -896,7 +901,7 @@ dynamically setting to 0 will not return to the default.
 
 | zfs_arc_min_prefetch_ms | Notes
 |---|---
-| Tags | ARC
+| Tags | ARC, prefetch
 | When to change | TBD
 | Data Type | int
 | Units | milliseconds
@@ -915,7 +920,7 @@ dynamically setting to 0 will not return to the default.
 
 | zfs_arc_min_prescient_prefetch_ms | Notes
 |---|---
-| Tags | ARC
+| Tags | ARC, prefetch
 | When to change | TBD
 | Data Type | int
 | Units | milliseconds
@@ -1015,7 +1020,7 @@ not return to the default.
 
 | zfs_arc_shrink_shift | Notes
 |---|---
-| Tags | ARC
+| Tags | ARC, memory
 | When to change | During memory shortfall, reducing zfs_arc_shrink_shift increases the rate of ARC shrinkage
 | Data Type | int
 | Units | shift
@@ -1034,7 +1039,7 @@ only operates during memory pressure/reclaim.
 
 | zfs_arc_pc_percent | Notes
 |---|---
-| Tags | ARC
+| Tags | ARC, memory
 | When to change | When using file systems under memory shortfall, if the page scanner causes the ARC to shrink too fast, then adjusting zfs_arc_pc_percent can reduce the shrink rate
 | Data Type | int
 | Units | percent
@@ -1055,7 +1060,7 @@ zfs_arc_sys_free to 0 will not return to the default.
 
 | zfs_arc_sys_free | Notes
 |---|---
-| Tags | ARC
+| Tags | ARC, memory
 | When to change | Change if more free memory is desired as a margin against memory demand by applications
 | Data Type | ulong
 | Units | bytes
@@ -1244,7 +1249,7 @@ DDT prefetches to be disabled.
 
 | zfs_dedup_prefetch | Notes
 |---|---
-| Tags | prefetch
+| Tags | prefetch, memory
 | When to change | For systems with limited RAM using the dedup feature, disabling deduplication table prefetch can reduce memory pressure
 | Data Type | boolean
 | Range | 0=do not prefetch, 1=prefetch dedup table entries
@@ -1464,7 +1469,7 @@ Maximum asynchronous read I/Os active to each device.
 
 | zfs_vdev_async_read_max_active | Notes
 |---|---
-| Tags | ZIO_scheduler
+| Tags | vdev, ZIO_scheduler
 | When to change | See the section "ZFS I/O SCHEDULER"
 | Data Type | uint32
 | Units | I/O operations
@@ -1478,7 +1483,7 @@ Minimum asynchronous read I/Os active to each device.
 
 | zfs_vdev_async_read_min_active | Notes
 |---|---
-| Tags | ZIO_scheduler
+| Tags | vdev, ZIO_scheduler
 | When to change | See the section "ZFS I/O SCHEDULER"
 | Data Type | uint32
 | Units | I/O operations
@@ -1498,7 +1503,7 @@ zfs_vdev_async_write_max_active.
 
 | zfs_vdev_async_write_active_max_dirty_percent | Notes
 |---|---
-| Tags | ZIO_scheduler
+| Tags | vdev, ZIO_scheduler
 | When to change | See the section "ZFS I/O SCHEDULER"
 | Data Type | int
 | Units | percent of zfs_dirty_data_max
@@ -1516,7 +1521,7 @@ zfs_vdev_async_write_min_active and zfs_vdev_async_write_max_active.
 
 | zfs_vdev_async_write_active_min_dirty_percent | Notes
 |---|---
-| Tags | ZIO_scheduler
+| Tags | vdev, ZIO_scheduler
 | When to change | See the section "ZFS I/O SCHEDULER"
 | Data Type | int
 | Units | percent of zfs_dirty_data_max
@@ -1530,7 +1535,7 @@ Maximum asynchronous write I/Os active to each device.
 
 | zfs_vdev_async_write_max_active | Notes
 |---|---
-| Tags | ZIO_scheduler
+| Tags | vdev, ZIO_scheduler
 | When to change | See the section "ZFS I/O SCHEDULER"
 | Data Type | uint32
 | Units | I/O operations
@@ -1549,7 +1554,7 @@ further increasing latency.
 
 | zfs_vdev_async_write_min_active | Notes
 |---|---
-| Tags | ZIO_scheduler
+| Tags | vdev, ZIO_scheduler
 | When to change | See the section "ZFS I/O SCHEDULER"
 | Data Type | uint32
 | Units | I/O operations
@@ -1570,7 +1575,7 @@ the intervening device driver layers.
 
 | zfs_vdev_max_active | Notes
 |---|---
-| Tags | ZIO_scheduler
+| Tags | vdev, ZIO_scheduler
 | When to change | See the section "ZFS I/O SCHEDULER"
 | Data Type | uint32
 | Units | I/O operations
@@ -1584,7 +1589,7 @@ Maximum scrub or scan read I/Os active to each device.
 
 | zfs_vdev_scrub_max_active | Notes
 |---|---
-| Tags | ZIO_scheduler, scrub, resilver
+| Tags | vdev, ZIO_scheduler, scrub, resilver
 | When to change | See the section "ZFS I/O SCHEDULER"
 | Data Type | uint32
 | Units | I/O operations
@@ -1598,7 +1603,7 @@ Minimum scrub or scan read I/Os active to each device.
 
 | zfs_vdev_scrub_min_active | Notes
 |---|---
-| Tags | ZIO_scheduler, scrub, resilver
+| Tags | vdev, ZIO_scheduler, scrub, resilver
 | When to change | See the section "ZFS I/O SCHEDULER"
 | Data Type | uint32
 | Units | I/O operations
@@ -1612,7 +1617,7 @@ Maximum synchronous read I/Os active to each device.
 
 | zfs_vdev_sync_read_max_active | Notes
 |---|---
-| Tags | ZIO_scheduler
+| Tags | vdev, ZIO_scheduler
 | When to change | See the section "ZFS I/O SCHEDULER"
 | Data Type | uint32
 | Units | I/O operations
@@ -1626,7 +1631,7 @@ Minimum synchronous read I/Os active to each device.
 
 | zfs_vdev_sync_read_min_active | Notes
 |---|---
-| Tags | ZIO_scheduler
+| Tags | vdev, ZIO_scheduler
 | When to change | See the section "ZFS I/O SCHEDULER"
 | Data Type | uint32
 | Units | I/O operations
@@ -1640,7 +1645,7 @@ Maximum synchronous write I/Os active to each device.
 
 | zfs_vdev_sync_write_max_active | Notes
 |---|---
-| Tags | ZIO_scheduler
+| Tags | vdev, ZIO_scheduler
 | When to change | See the section "ZFS I/O SCHEDULER"
 | Data Type | uint32
 | Units | I/O operations
@@ -1654,7 +1659,7 @@ Minimum synchronous write I/Os active to each device.
 
 | zfs_vdev_sync_write_min_active | Notes
 |---|---
-| Tags | ZIO_scheduler
+| Tags | vdev, ZIO_scheduler
 | When to change | See the section "ZFS I/O SCHEDULER"
 | Data Type | uint32
 | Units | I/O operations
@@ -1678,7 +1683,7 @@ See also zio_dva_throttle_enabled.
 
 | zfs_vdev_queue_depth_pct | Notes
 |---|---
-| Tags | ZIO_scheduler
+| Tags | vdev, ZIO_scheduler
 | When to change | See the section "ZFS I/O SCHEDULER"
 | Data Type | uint32
 | Units | I/O operations
@@ -1850,7 +1855,7 @@ See also the `zpool` `large_blocks` feature.
 
 | zfs_max_recordsize | Notes
 |---|---
-| Tags | filesystem, volume
+| Tags | filesystem, memory, volume
 | When to change | To create datasets with larger volblocksize or recordsize
 | Data Type | int
 | Units | bytes
@@ -1889,7 +1894,7 @@ zfs_mg_fragmentation_threshold.
 
 | zfs_metaslab_fragmentation_threshold | Notes
 |---|---
-| Tag | allocation, fragmentation
+| Tag | allocation, fragmentation, vdev
 | When to change | Testing metaslab allocation
 | Data Type | int
 | Units | percent
@@ -1907,7 +1912,7 @@ have also crossed the zfs_mg_fragmentation_threshold threshold.
 
 | zfs_mg_fragmentation_threshold | Notes
 |---|---
-| Tag | allocation, fragmentation
+| Tag | allocation, fragmentation, vdev
 | When to change | Testing metaslab allocation
 | Data Type | int
 | Units | percent
@@ -1935,7 +1940,7 @@ otherwise would under the older zfs_mg_alloc_failures facility.
 
 | zfs_mg_noalloc_threshold | Notes
 |---|---
-| Tag | allocation, fragmentation
+| Tag | allocation, fragmentation, vdev
 | When to change | To force rebalancing as top-level vdevs are added or expanded
 | Data Type | int
 | Units | percent
@@ -1983,7 +1988,7 @@ shared between multiple systems.
 
 | zfs_multihost_interval | Notes
 |---|---
-| Tags | MMP, import
+| Tags | MMP, import, vdev
 | When to change | To optimize pool import time against possibility of simultaneous import by another system
 | Data Type | ulong
 | Units | milliseconds
@@ -2055,7 +2060,7 @@ delay events reported to zed.
 
 | zfs_delays_per_second | Notes
 |---|---
-| Tags | zed, delays
+| Tags | zed, delay
 | When to change | If processing delay events at a higher rate is desired
 | Data Type | uint
 | Units | events per second
@@ -2076,7 +2081,7 @@ practical lower limit of 1.
 
 | zfs_checksums_per_second | Notes
 |---|---
-| Tags | zed, checksums
+| Tags | zed, checksum
 | When to change | If processing checksum error events at a higher rate is desired
 | Data Type | uint
 | Units | events per second
@@ -2411,7 +2416,7 @@ algorith drops below below zfs_scan_mem_lim_soft_fact.
 
 | zfs_scan_mem_lim_fact | Notes
 |---|---
-| Tags | resilver, scrub
+| Tags | memory, resilver, scrub
 | When to change | TBD
 | Data Type | int
 | Units | divisor of physical RAM
@@ -2449,7 +2454,7 @@ limit of zfs_vdev_scrub_max_active remains in effect, too.
 
 | zfs_scan_vdev_limit | Notes
 |---|---
-| Tags | resilver, scrub
+| Tags | resilver, scrub, vdev
 | When to change | TBD
 | Data Type | ulong
 | Units | bytes
@@ -2600,7 +2605,7 @@ aggregated I/O.
 
 | zfs_vdev_aggregation_limit | Notes
 |---|---
-| Tags | ZIO_scheduler
+| Tags | vdev, ZIO_scheduler
 | When to change | If the workload does not benefit from aggregation, the zfs_vdev_aggregation_limit can be reduced to avoid aggregation attempts
 | Data Type | int
 | Units | bytes
@@ -2618,7 +2623,7 @@ zfs_vdev_cache_size is the size of the vdev cache.
 
 | zfs_vdev_cache_size | Notes
 |---|---
-| Tags | vdev_cache
+| Tags | vdev, vdev_cache
 | When to change | Do not change
 | Data Type | int
 | Units | bytes
@@ -2631,7 +2636,7 @@ zfs_vdev_cache_size is the size of the vdev cache.
 #### zfs_vdev_cache_bshift
 Note: with the current ZFS code, the vdev cache is not helpful and in some
 cases actually harmful. Thus it is disabled by setting the 
-zfs_vdev_cache_size to zero.
+zfs_vdev_cache_size to zero. This related tunable is, by default, inoperative.
 
 All read I/Os smaller than zfs_vdev_cache_max will be turned into
 (1 << zfs_vdev_cache_bshift) byte reads by the vdev cache.  At most 
@@ -2639,7 +2644,7 @@ zfs_vdev_cache_size bytes will be kept in each vdev's cache.
 
 | zfs_vdev_cache_bshift | Notes
 |---|---
-| Tags | vdev_cache
+| Tags | vdev, vdev_cache
 | When to change | Do not change
 | Data Type | int
 | Units | shift
@@ -2651,7 +2656,7 @@ zfs_vdev_cache_size bytes will be kept in each vdev's cache.
 #### zfs_vdev_cache_max
 Note: with the current ZFS code, the vdev cache is not helpful and in some
 cases actually harmful. Thus it is disabled by setting the 
-zfs_vdev_cache_size to zero.
+zfs_vdev_cache_size to zero. This related tunable is, by default, inoperative.
 
 All read I/Os smaller than zfs_vdev_cache_max will be turned into
 (1 << zfs_vdev_cache_bshift) byte reads by the vdev cache.  At most 
@@ -2659,7 +2664,7 @@ zfs_vdev_cache_size bytes will be kept in each vdev's cache.
 
 | zfs_vdev_cache_max | Notes
 |---|---
-| Tags | vdev_cache
+| Tags | vdev, vdev_cache
 | When to change | Do not change
 | Data Type | int
 | Units | bytes
@@ -2680,7 +2685,7 @@ observing `/sys/block/DISK_NAME/queue/rotational`
 
 | zfs_vdev_mirror_rotating_inc | Notes
 |---|---
-| Tags | mirror, HDD
+| Tags | vdev, mirror, HDD
 | When to change | Increasing for mirrors with both rotating and nonrotating media more strongly favors the nonrotating media
 | Data Type | int
 | Units | scalar
@@ -2701,7 +2706,7 @@ observing `/sys/block/DISK_NAME/queue/rotational`
 
 | zfs_vdev_mirror_non_rotating_inc | Notes
 |---|---
-| Tags | mirror, SSD
+| Tags | vdev, mirror, SSD
 | When to change | TBD
 | Data Type | int
 | Units | scalar
@@ -2722,7 +2727,7 @@ observing `/sys/block/DISK_NAME/queue/rotational`
 
 | zfs_vdev_mirror_rotating_seek_inc | Notes
 |---|---
-| Tags | mirror, HDD
+| Tags | vdev, mirror, HDD
 | When to change | TBD
 | Data Type | int
 | Units | scalar
@@ -2743,7 +2748,7 @@ observing `/sys/block/DISK_NAME/queue/rotational`
 
 | zfs_vdev_mirror_rotating_seek_offset | Notes
 |---|---
-| Tags | mirror, HDD
+| Tags | vdev, mirror, HDD
 | When to change | TBD
 | Data Type | int
 | Units | bytes
@@ -2762,7 +2767,7 @@ observing `/sys/block/DISK_NAME/queue/rotational`
 
 | zfs_vdev_mirror_non_rotating_seek_inc | Notes
 |---|---
-| Tags | mirror, SSD
+| Tags | vdev, mirror, SSD
 | When to change | TBD
 | Data Type | int
 | Units | scalar
@@ -2779,7 +2784,7 @@ the gap is less than zfs_vdev_read_gap_limit.
 
 | zfs_vdev_read_gap_limit | Notes
 |---|---
-| Tags | ZIO_scheduler
+| Tags | vdev, ZIO_scheduler
 | When to change | TBD
 | Data Type | int
 | Units | bytes
@@ -2796,7 +2801,7 @@ the gap is less than zfs_vdev_write_gap_limit.
 
 | zfs_vdev_write_gap_limit | Notes
 |---|---
-| Tags | ZIO_scheduler
+| Tags | vdev, ZIO_scheduler
 | When to change | TBD
 | Data Type | int
 | Units | bytes
@@ -2817,7 +2822,7 @@ logs.
 
 | zfs_vdev_scheduler | Notes
 |---|---
-| Tags | ZIO_scheduler
+| Tags | vdev, ZIO_scheduler
 | When to change | since ZFS has its own I/O scheduler, using a simple scheduler can result in more consistent performance
 | Data Type | string
 | Range | expected: _noop_, _cfq_, _bfq_, and _deadline_
@@ -2851,7 +2856,7 @@ Details of the results of the microbenchmark are observable in the
 
 | zfs_vdev_raidz_impl | Notes
 |---|---
-| Tags | CPU, raidz
+| Tags | CPU, raidz, vdev
 | When to change | testing raidz algorithms
 | Data Type | string
 | Range | see table above
@@ -3030,7 +3035,7 @@ is limited by zfs_vdev_queue_depth_pct.
 
 | zio_dva_throttle_enabled | Notes
 |---|---
-| Tags | ZIO_scheduler
+| Tags | vdev, ZIO_scheduler
 | When to change | Testing ZIO block allocation algorithms
 | Data Type | boolean
 | Range | 0=do not throttle ZIO block allocations, 1=throttle ZIO block allocations
@@ -3076,20 +3081,20 @@ compression is enabled.
 | Versions Affected | TBD
 
 #### zvol_inhibit_dev
-zvol_inhibit_dev controls the creation of zvol device nodes upon pool import.
+zvol_inhibit_dev controls the creation of volume device nodes upon pool import.
 
 | zvol_inhibit_dev | Notes
 |---|---
 | Tags | import, volume
-| When to change | Inhibiting can slightly improve startup time on systems with a very large number of zvols
+| When to change | Inhibiting can slightly improve startup time on systems with a very large number of volumes
 | Data Type | boolean
-| Range | 0=create zvol device nodes, 1=do not create zvol device nodes
+| Range | 0=create volume device nodes, 1=do not create volume device nodes
 | Default | 0
 | Change | Dynamic, takes effect per-pool when the pool is imported
 | Versions Affected | v0.6.0 and later
 
 #### zvol_major
-zvol_major is the default major number for zvol block devices.
+zvol_major is the default major number for volume devices.
 
 | zvol_major | Notes
 |---|---
@@ -3101,35 +3106,35 @@ zvol_major is the default major number for zvol block devices.
 | Versions Affected | all
 
 #### zvol_max_discard_blocks
-Discard (aka ATA TRIM or SCSI UNMAP) operations done on zvols are done in 
+Discard (aka ATA TRIM or SCSI UNMAP) operations done on volumes are done in 
 batches zvol_max_discard_blocks blocks. The block size is determined by 
-the volblocksize property of a zvol.
+the volblocksize property of a volume.
 
 Some applications, such as mkfs, discard the whole volume at once using the 
 maximum possible discard size. As a result, many gigabytes of discard 
 requests are not uncommon.  Unfortunately, if a large amount of data is 
-already allocated in the zvol, ZFS can be quite slow to process discard 
+already allocated in the volume, ZFS can be quite slow to process discard 
 requests. This is especially true if the volblocksize is small 
 (eg default=8KB). 
 As a result, very large discard requests can take a very long time (perhaps
 minutes under heavy load) to complete. This can cause a number of problems, 
-most notably if the zvol is accessed remotely (eg via iSCSI), in which case
+most notably if the volume is accessed remotely (eg via iSCSI), in which case
 the client has a high probability of timing out on the request.
 
 Limiting the zvol_max_discard_blocks can decrease the amount of discard 
 workload request by setting the `discard_max_bytes` and `discard_max_hw_bytes` 
-for the zvol's block device. This value is readable by zvol device consumers.
+for the volume's block device. This value is readable by volume device consumers.
 
 | zvol_max_discard_blocks | Notes
 |---|---
 | Tags | discard, volume
-| When to change | if zvol discard activity severely impacts other workloads
+| When to change | if volume discard activity severely impacts other workloads
 | Data Type | ulong
 | Units | number of blocks of size volblocksize
 | Range | 0 to ULONG_MAX
 | Default | 16,384
 | Change | Dynamic, takes effect per-pool when the pool is imported or volumes are created
-| Verification | Observe value of `/sys/block/ZVOL_INSTANCE/queue/discard_max_bytes`
+| Verification | Observe value of `/sys/block/VOLUME_INSTANCE/queue/discard_max_bytes`
 | Versions Affected | v0.6.0 and later
 
 #### zvol_prefetch_bytes
@@ -3151,7 +3156,7 @@ for a partition table.
 | Versions Affected | v0.6.5 and later
 
 #### zvol_request_sync
-When processing I/O requests for a zvol submit them synchronously. This
+When processing I/O requests for a volume submit them synchronously. This
 effectively limits the queue depth to 1 for each I/O submitter. When set
 to 0 requests are handled asynchronously by the "zvol" thread pool. 
 
@@ -3160,23 +3165,23 @@ See also zvol_threads.
 | zvol_request_sync | Notes
 |---|---
 | Tags | volume
-| When to change | Testing concurrent zvol requests
+| When to change | Testing concurrent volume requests
 | Data Type | boolean
-| Range | 0=do concurrent (async) zvol requests, 1=do sync zvol requests
+| Range | 0=do concurrent (async) volume requests, 1=do sync volume requests
 | Default | 0
 | Change | Dynamic
 | Versions Affected | v0.7.2 and later
 
 #### zvol_threads
 zvol_threads controls the maximum number of threads handling concurrent 
-zvol I/O requests.
+volume I/O requests.
 
 See also zvol_request_sync.
 
 | zvol_threads | Notes
 |---|---
 | Tags | volume
-| When to change | Matching the number of concurrent zvol requests with workload requirements can improve concurrency
+| When to change | Matching the number of concurrent volume requests with workload requirements can improve concurrency
 | Data Type | uint
 | Units | threads
 | Range | 1 to UINT_MAX
@@ -3221,7 +3226,22 @@ is present and qat driver available, the default behaviour is to enable QAT.
 | Range | 0=use QAT acceleration if available, 1=do not use QAT acceleration
 | Default | 0
 | Change | Dynamic
-| Versions Affected | v0.7.0 and later
+| Versions Affected | v0.7.0 to TBD, renamed to zfs_qat_compression_enable in version TBD
+
+#### zfs_qat_compress_disable
+zfs_qat_compress_disable controls the Intel QuickAssist Technology (QAT) driver
+providing hardware acceleration for gzip compression. When the QAT hardware 
+is present and qat driver available, the default behaviour is to enable QAT.
+
+| zfs_qat_compress_disable | Notes
+|---|---
+| Tags | compression, QAT
+| When to change | Testing QAT functionality
+| Data Type | boolean
+| Range | 0=use QAT acceleration if available, 1=do not use QAT acceleration
+| Default | 0
+| Change | Dynamic
+| Versions Affected | planned for v0.8.0
 
 #### dbuf_cache_hiwater_pct
 The dbuf_cache_hiwater_pct and dbuf_cache_lowater_pct define the operating
@@ -3345,7 +3365,7 @@ recordsizes are used.
 
 | zfs_abd_scatter_enabled | Notes
 |---|---
-| Tags | ABD
+| Tags | ABD, memory
 | When to change | Testing ABD
 | Data Type | boolean
 | Range | 0=use linear allocation only, 1=allow scatter/gather
@@ -3362,7 +3382,7 @@ See also Buddy Memory Allocation in the Linux kernel documentation.
 
 | zfs_abd_scatter_max_order | Notes
 |---|---
-| Tags | ABD
+| Tags | ABD, memory
 | When to change | Testing ABD features
 | Data Type | int
 | Units | orders
@@ -3429,12 +3449,14 @@ set to 1 to enable checking before scanning each block.
 
 | zfs_scan_strict_mem_lim | Notes
 |---|---
-| Tags | resilver, scrub
+| Tags | memory, resilver, scrub
 | When to change | Do not change
 | Data Type | boolean
 | Range | 0=normal scan behaviour, 1=check hard memory limit strictly during scan
 | Default | 0
 | Change | Dynamic
 | Versions Affected | v0.8.0
+
+#### 
 
 *DRAFT-DRAFT-DRAFT*
