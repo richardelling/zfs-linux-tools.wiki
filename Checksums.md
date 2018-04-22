@@ -37,6 +37,10 @@ zfs set checksum=sha256 pool_name/dataset_name
 | skein | yes | requires pool feature `org.illumos:skein` | salted `skein` currently not supported for any filesystem on the boot pools
 | edonr | yes | requires pool feature `org.illumos:edonr` | salted `edonr` currently not supported for any filesystem on the boot pools
 
+#### Checksum Accelerators
+ZFS has the ability to offload checksum operations to the Intel QuickAssist 
+Technology (QAT) adapters.
+
 #### Checksum Microbenchmarks
 Some ZFS features use microbenchmarks when the `zfs.ko` kernel module is loaded 
 to determine the optimal algorithm for checksums. The results of the microbenchmarks
