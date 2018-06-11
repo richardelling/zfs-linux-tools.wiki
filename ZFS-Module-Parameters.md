@@ -1,4 +1,4 @@
-# ZFS Evil Module Parameters
+# ZFS on Linux Module Parameters
 *DRAFT-DRAFT-DRAFT*
 
 The ZFS kernel module parameters are accessible in the SysFS 
