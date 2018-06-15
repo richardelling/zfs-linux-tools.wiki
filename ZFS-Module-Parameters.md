@@ -3553,6 +3553,15 @@ The default value of 75% is chosen to avoid using all CPUs which can result in
 latency issues and inconsistent application performance, especially when high
 compression is enabled.
 
+The taskq batch processes are:
+
+| taskq | process name | Notes
+|---|---|---
+| Write issue | z_wr_iss[_#] | Can be CPU intensive, runs at lower priority than other taskqs
+
+Other taskqs exist, but most have fixed numbers of instances and therefore
+require recompiling the kernel module to adjust.
+
 | zio_taskq_batch_pct | Notes
 |---|---
 | Tags | ZIO_scheduler
@@ -3562,6 +3571,7 @@ compression is enabled.
 | Range | 1 to 100, fractional number of CPUs are rounded down
 | Default | 75
 | Change | Prior to zfs module load
+| Verification | The number of taskqs for each batch group can be observed using `ps` and counting the threads
 | Versions Affected | TBD
 
 ### zvol_inhibit_dev
