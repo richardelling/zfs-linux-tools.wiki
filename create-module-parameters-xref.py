@@ -77,7 +77,12 @@ def get_tags(s):
     if len(t) < 4 or t[0] != '|' or t[1] != 'Tags' or t[2] != '|':
         return []
     u = ' '.join(t[3:])
-    res = [v.lstrip() for v in u.split(',')]
+    res = []
+    for i in [v.lstrip() for v in u.split(',')]:
+        if re.match('\[.*\]', i):
+            res.append(i[i.index('[') + 1:i.index(']')])
+        else:
+            res.append(i)
     return res
 
 
@@ -121,9 +126,9 @@ def main():
 
     print('## Tags')
     for tag in sorted(tags.keys(), key=str.lower):
-        print('### {}'.format(tag))
+        print('#### {}'.format(tag))
         for s in sorted(tags[tag]):
-            print('    * [{0:}](#{0:})'.format(params.get(s, 'error')))
+            print('  * [{0:}](#{0:})'.format(params.get(s, 'error')))
 
     print('## Index')
     for param in sorted(params.keys(), key=str.lower):

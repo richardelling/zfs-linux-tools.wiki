@@ -39,25 +39,29 @@ To assist in quickly finding relevant information quickly, each module parameter
 has a "Tags" row with keywords for frequent searches.
 
 ## Tags
-### ABD
+#### ABD
   * [zfs_abd_scatter_enabled](#zfs_abd_scatter_enabled)
   * [zfs_abd_scatter_max_order](#zfs_abd_scatter_max_order)
-### allocation
+  * [zfs_compressed_arc_enabled](#zfs_compressed_arc_enabled)
+#### allocation
   * [dmu_object_alloc_chunk_shift](#dmu_object_alloc_chunk_shift)
   * [metaslab_aliquot](#metaslab_aliquot)
   * [metaslab_bias_enabled](#metaslab_bias_enabled)
   * [metaslab_debug_load](#metaslab_debug_load)
   * [metaslab_debug_unload](#metaslab_debug_unload)
   * [metaslab_fragmentation_factor_enabled](#metaslab_fragmentation_factor_enabled)
+  * [zfs_metaslab_fragmentation_threshold](#zfs_metaslab_fragmentation_threshold)
   * [metaslab_lba_weighting_enabled](#metaslab_lba_weighting_enabled)
   * [metaslab_preload_enabled](#metaslab_preload_enabled)
   * [zfs_metaslab_segment_weight_enabled](#zfs_metaslab_segment_weight_enabled)
   * [zfs_metaslab_switch_threshold](#zfs_metaslab_switch_threshold)
   * [metaslabs_per_vdev](#metaslabs_per_vdev)
+  * [zfs_mg_fragmentation_threshold](#zfs_mg_fragmentation_threshold)
+  * [zfs_mg_noalloc_threshold](#zfs_mg_noalloc_threshold)
   * [spa_asize_inflation](#spa_asize_inflation)
   * [spa_load_verify_data](#spa_load_verify_data)
   * [spa_slop_shift](#spa_slop_shift)
-### ARC
+#### ARC
   * [zfs_arc_average_blocksize](#zfs_arc_average_blocksize)
   * [zfs_arc_dnode_limit](#zfs_arc_dnode_limit)
   * [zfs_arc_dnode_limit_percent](#zfs_arc_dnode_limit_percent)
@@ -81,7 +85,6 @@ has a "Tags" row with keywords for frequent searches.
   * [zfs_arc_pc_percent](#zfs_arc_pc_percent)
   * [zfs_arc_shrink_shift](#zfs_arc_shrink_shift)
   * [zfs_arc_sys_free](#zfs_arc_sys_free)
-  * [zfs_compressed_arc_enabled](#zfs_compressed_arc_enabled)
   * [zfs_disable_dup_eviction](#zfs_disable_dup_eviction)
   * [l2arc_feed_again](#l2arc_feed_again)
   * [l2arc_feed_min_ms](#l2arc_feed_min_ms)
@@ -94,24 +97,24 @@ has a "Tags" row with keywords for frequent searches.
   * [l2arc_write_boost](#l2arc_write_boost)
   * [l2arc_write_max](#l2arc_write_max)
   * [zfs_multilist_num_sublists](#zfs_multilist_num_sublists)
-### checksum
+#### checksum
   * [zfs_checksums_per_second](#zfs_checksums_per_second)
   * [zfs_fletcher_4_impl](#zfs_fletcher_4_impl)
   * [zfs_nopwrite_enabled](#zfs_nopwrite_enabled)
-### compression
+#### compression
   * [zfs_compressed_arc_enabled](#zfs_compressed_arc_enabled)
   * [zfs_qat_compress_disable](#zfs_qat_compress_disable)
   * [zfs_qat_disable](#zfs_qat_disable)
-### CPU
+#### CPU
   * [zfs_fletcher_4_impl](#zfs_fletcher_4_impl)
   * [zfs_mdcomp_disable](#zfs_mdcomp_disable)
   * [zfs_vdev_raidz_impl](#zfs_vdev_raidz_impl)
-### dbuf_cache
+#### dbuf_cache
   * [dbuf_cache_hiwater_pct](#dbuf_cache_hiwater_pct)
   * [dbuf_cache_lowater_pct](#dbuf_cache_lowater_pct)
   * [dbuf_cache_max_bytes](#dbuf_cache_max_bytes)
   * [dbuf_cache_max_shift](#dbuf_cache_max_shift)
-### debug
+#### debug
   * [zfs_dbgmsg_enable](#zfs_dbgmsg_enable)
   * [zfs_dbgmsg_maxsize](#zfs_dbgmsg_maxsize)
   * [zfs_dbuf_state_index](#zfs_dbuf_state_index)
@@ -132,37 +135,41 @@ has a "Tags" row with keywords for frequent searches.
   * [zfs_zevent_len_max](#zfs_zevent_len_max)
   * [zil_replay_disable](#zil_replay_disable)
   * [zio_delay_max](#zio_delay_max)
-### dedup
+#### dedup
   * [zfs_disable_dup_eviction](#zfs_disable_dup_eviction)
-### delay
+#### delay
   * [zfs_delays_per_second](#zfs_delays_per_second)
-### delete
+#### delete
   * [zfs_delete_blocks](#zfs_delete_blocks)
   * [zfs_free_bpobj_enabled](#zfs_free_bpobj_enabled)
   * [zfs_free_max_blocks](#zfs_free_max_blocks)
   * [zfs_free_min_time_ms](#zfs_free_min_time_ms)
   * [zfs_per_txg_dirty_frees_percent](#zfs_per_txg_dirty_frees_percent)
-### discard
+#### discard
   * [zvol_max_discard_blocks](#zvol_max_discard_blocks)
-### disks
+#### disks
   * [zfs_nocacheflush](#zfs_nocacheflush)
-### DMU
+#### DMU
   * [dmu_object_alloc_chunk_shift](#dmu_object_alloc_chunk_shift)
   * [zfs_dmu_offset_next_sync](#zfs_dmu_offset_next_sync)
-### encryption
+#### encryption
   * [zfs_key_max_salt_uses](#zfs_key_max_salt_uses)
-### filesystem
+#### filesystem
   * [zfs_admin_snapshot](#zfs_admin_snapshot)
   * [zfs_delete_blocks](#zfs_delete_blocks)
   * [zfs_expire_snapshot](#zfs_expire_snapshot)
   * [zfs_free_max_blocks](#zfs_free_max_blocks)
   * [zfs_max_recordsize](#zfs_max_recordsize)
   * [zfs_read_chunk_size](#zfs_read_chunk_size)
-### HDD
+#### fragmentation
+  * [zfs_metaslab_fragmentation_threshold](#zfs_metaslab_fragmentation_threshold)
+  * [zfs_mg_fragmentation_threshold](#zfs_mg_fragmentation_threshold)
+  * [zfs_mg_noalloc_threshold](#zfs_mg_noalloc_threshold)
+#### HDD
   * [zfs_vdev_mirror_rotating_inc](#zfs_vdev_mirror_rotating_inc)
   * [zfs_vdev_mirror_rotating_seek_inc](#zfs_vdev_mirror_rotating_seek_inc)
   * [zfs_vdev_mirror_rotating_seek_offset](#zfs_vdev_mirror_rotating_seek_offset)
-### import
+#### import
   * [zfs_autoimport_disable](#zfs_autoimport_disable)
   * [zfs_multihost_fail_intervals](#zfs_multihost_fail_intervals)
   * [zfs_multihost_history](#zfs_multihost_history)
@@ -173,7 +180,7 @@ has a "Tags" row with keywords for frequent searches.
   * [spa_load_verify_maxinflight](#spa_load_verify_maxinflight)
   * [spa_load_verify_metadata](#spa_load_verify_metadata)
   * [zvol_inhibit_dev](#zvol_inhibit_dev)
-### L2ARC
+#### L2ARC
   * [l2arc_feed_again](#l2arc_feed_again)
   * [l2arc_feed_min_ms](#l2arc_feed_min_ms)
   * [l2arc_feed_secs](#l2arc_feed_secs)
@@ -184,7 +191,7 @@ has a "Tags" row with keywords for frequent searches.
   * [l2arc_norw](#l2arc_norw)
   * [l2arc_write_boost](#l2arc_write_boost)
   * [l2arc_write_max](#l2arc_write_max)
-### memory
+#### memory
   * [zfs_abd_scatter_enabled](#zfs_abd_scatter_enabled)
   * [zfs_abd_scatter_max_order](#zfs_abd_scatter_max_order)
   * [zfs_arc_average_blocksize](#zfs_arc_average_blocksize)
@@ -200,9 +207,9 @@ has a "Tags" row with keywords for frequent searches.
   * [metaslab_debug_unload](#metaslab_debug_unload)
   * [zfs_scan_mem_lim_fact](#zfs_scan_mem_lim_fact)
   * [zfs_scan_strict_mem_lim](#zfs_scan_strict_mem_lim)
-### metadata
+#### metadata
   * [zfs_mdcomp_disable](#zfs_mdcomp_disable)
-### metaslab
+#### metaslab
   * [metaslab_aliquot](#metaslab_aliquot)
   * [metaslab_bias_enabled](#metaslab_bias_enabled)
   * [metaslab_debug_load](#metaslab_debug_load)
@@ -213,18 +220,18 @@ has a "Tags" row with keywords for frequent searches.
   * [zfs_metaslab_segment_weight_enabled](#zfs_metaslab_segment_weight_enabled)
   * [zfs_metaslab_switch_threshold](#zfs_metaslab_switch_threshold)
   * [metaslabs_per_vdev](#metaslabs_per_vdev)
-### mirror
+#### mirror
   * [zfs_vdev_mirror_non_rotating_inc](#zfs_vdev_mirror_non_rotating_inc)
   * [zfs_vdev_mirror_non_rotating_seek_inc](#zfs_vdev_mirror_non_rotating_seek_inc)
   * [zfs_vdev_mirror_rotating_inc](#zfs_vdev_mirror_rotating_inc)
   * [zfs_vdev_mirror_rotating_seek_inc](#zfs_vdev_mirror_rotating_seek_inc)
   * [zfs_vdev_mirror_rotating_seek_offset](#zfs_vdev_mirror_rotating_seek_offset)
-### MMP
+#### MMP
   * [zfs_multihost_fail_intervals](#zfs_multihost_fail_intervals)
   * [zfs_multihost_history](#zfs_multihost_history)
   * [zfs_multihost_import_intervals](#zfs_multihost_import_intervals)
   * [zfs_multihost_interval](#zfs_multihost_interval)
-### prefetch
+#### prefetch
   * [zfs_arc_min_prefetch_ms](#zfs_arc_min_prefetch_ms)
   * [zfs_arc_min_prescient_prefetch_ms](#zfs_arc_min_prescient_prefetch_ms)
   * [zfs_dedup_prefetch](#zfs_dedup_prefetch)
@@ -237,12 +244,12 @@ has a "Tags" row with keywords for frequent searches.
   * [zfetch_max_streams](#zfetch_max_streams)
   * [zfetch_min_sec_reap](#zfetch_min_sec_reap)
   * [zvol_prefetch_bytes](#zvol_prefetch_bytes)
-### QAT
+#### QAT
   * [zfs_qat_compress_disable](#zfs_qat_compress_disable)
   * [zfs_qat_disable](#zfs_qat_disable)
-### raidz
+#### raidz
   * [zfs_vdev_raidz_impl](#zfs_vdev_raidz_impl)
-### resilver
+#### resilver
   * [zfs_resilver_min_time_ms](#zfs_resilver_min_time_ms)
   * [zfs_scan_checkpoint_intval](#zfs_scan_checkpoint_intval)
   * [zfs_scan_fill_weight](#zfs_scan_fill_weight)
@@ -255,7 +262,7 @@ has a "Tags" row with keywords for frequent searches.
   * [zfs_scan_vdev_limit](#zfs_scan_vdev_limit)
   * [zfs_vdev_scrub_max_active](#zfs_vdev_scrub_max_active)
   * [zfs_vdev_scrub_min_active](#zfs_vdev_scrub_min_active)
-### scrub
+#### scrub
   * [zfs_no_scrub_io](#zfs_no_scrub_io)
   * [zfs_no_scrub_prefetch](#zfs_no_scrub_prefetch)
   * [zfs_scan_checkpoint_intval](#zfs_scan_checkpoint_intval)
@@ -270,14 +277,14 @@ has a "Tags" row with keywords for frequent searches.
   * [zfs_scrub_min_time_ms](#zfs_scrub_min_time_ms)
   * [zfs_vdev_scrub_max_active](#zfs_vdev_scrub_max_active)
   * [zfs_vdev_scrub_min_active](#zfs_vdev_scrub_min_active)
-### send
+#### send
   * [ignore_hole_birth](#ignore_hole_birth)
   * [zfs_pd_bytes_max](#zfs_pd_bytes_max)
   * [zfs_send_corrupt_data](#zfs_send_corrupt_data)
-### snapshot
+#### snapshot
   * [zfs_admin_snapshot](#zfs_admin_snapshot)
   * [zfs_expire_snapshot](#zfs_expire_snapshot)
-### SPA
+#### SPA
   * [spa_asize_inflation](#spa_asize_inflation)
   * [spa_load_verify_data](#spa_load_verify_data)
   * [spa_slop_shift](#spa_slop_shift)
@@ -286,13 +293,16 @@ has a "Tags" row with keywords for frequent searches.
   * [zfs_sync_pass_rewrite](#zfs_sync_pass_rewrite)
   * [zfs_sync_taskq_batch_pct](#zfs_sync_taskq_batch_pct)
   * [zfs_txg_timeout](#zfs_txg_timeout)
-### SSD
+#### SSD
   * [zfs_vdev_mirror_non_rotating_inc](#zfs_vdev_mirror_non_rotating_inc)
   * [zfs_vdev_mirror_non_rotating_seek_inc](#zfs_vdev_mirror_non_rotating_seek_inc)
-### vdev
+#### vdev
   * [metaslab_aliquot](#metaslab_aliquot)
   * [metaslab_bias_enabled](#metaslab_bias_enabled)
+  * [zfs_metaslab_fragmentation_threshold](#zfs_metaslab_fragmentation_threshold)
   * [metaslabs_per_vdev](#metaslabs_per_vdev)
+  * [zfs_mg_fragmentation_threshold](#zfs_mg_fragmentation_threshold)
+  * [zfs_mg_noalloc_threshold](#zfs_mg_noalloc_threshold)
   * [zfs_multihost_interval](#zfs_multihost_interval)
   * [zfs_scan_vdev_limit](#zfs_scan_vdev_limit)
   * [zfs_vdev_aggregation_limit](#zfs_vdev_aggregation_limit)
@@ -323,11 +333,11 @@ has a "Tags" row with keywords for frequent searches.
   * [zfs_vdev_sync_write_min_active](#zfs_vdev_sync_write_min_active)
   * [zfs_vdev_write_gap_limit](#zfs_vdev_write_gap_limit)
   * [zio_dva_throttle_enabled](#zio_dva_throttle_enabled)
-### vdev_cache
+#### vdev_cache
   * [zfs_vdev_cache_bshift](#zfs_vdev_cache_bshift)
   * [zfs_vdev_cache_max](#zfs_vdev_cache_max)
   * [zfs_vdev_cache_size](#zfs_vdev_cache_size)
-### volume
+#### volume
   * [zfs_max_recordsize](#zfs_max_recordsize)
   * [zvol_inhibit_dev](#zvol_inhibit_dev)
   * [zvol_major](#zvol_major)
@@ -336,7 +346,7 @@ has a "Tags" row with keywords for frequent searches.
   * [zvol_request_sync](#zvol_request_sync)
   * [zvol_threads](#zvol_threads)
   * [zvol_volmode](#zvol_volmode)
-### write_throttle
+#### write_throttle
   * [zfs_delay_min_dirty_percent](#zfs_delay_min_dirty_percent)
   * [zfs_delay_scale](#zfs_delay_scale)
   * [zfs_dirty_data_max](#zfs_dirty_data_max)
@@ -344,10 +354,10 @@ has a "Tags" row with keywords for frequent searches.
   * [zfs_dirty_data_max_max_percent](#zfs_dirty_data_max_max_percent)
   * [zfs_dirty_data_max_percent](#zfs_dirty_data_max_percent)
   * [zfs_dirty_data_sync](#zfs_dirty_data_sync)
-### zed
+#### zed
   * [zfs_checksums_per_second](#zfs_checksums_per_second)
   * [zfs_delays_per_second](#zfs_delays_per_second)
-### ZIL
+#### ZIL
   * [zfs_commit_timeout_pct](#zfs_commit_timeout_pct)
   * [zfs_immediate_write_sz](#zfs_immediate_write_sz)
   * [zfs_zil_clean_taskq_maxalloc](#zfs_zil_clean_taskq_maxalloc)
@@ -355,7 +365,7 @@ has a "Tags" row with keywords for frequent searches.
   * [zfs_zil_clean_taskq_nthr_pct](#zfs_zil_clean_taskq_nthr_pct)
   * [zil_replay_disable](#zil_replay_disable)
   * [zil_slog_bulk](#zil_slog_bulk)
-### ZIO_scheduler
+#### ZIO_scheduler
   * [zfs_txg_timeout](#zfs_txg_timeout)
   * [zfs_vdev_aggregation_limit](#zfs_vdev_aggregation_limit)
   * [zfs_vdev_async_read_max_active](#zfs_vdev_async_read_max_active)
@@ -2379,7 +2389,7 @@ zfs_mg_fragmentation_threshold.
 
 | zfs_metaslab_fragmentation_threshold | Notes
 |---|---
-| Tag | [allocation](#allocation), [fragmentation](#fragmentation), [vdev](#vdev)
+| Tags | [allocation](#allocation), [fragmentation](#fragmentation), [vdev](#vdev)
 | When to change | Testing metaslab allocation
 | Data Type | int
 | Units | percent
@@ -2397,7 +2407,7 @@ have also crossed the zfs_mg_fragmentation_threshold threshold.
 
 | zfs_mg_fragmentation_threshold | Notes
 |---|---
-| Tag | [allocation](#allocation), [fragmentation](#fragmentation), [vdev](#vdev)
+| Tags | [allocation](#allocation), [fragmentation](#fragmentation), [vdev](#vdev)
 | When to change | Testing metaslab allocation
 | Data Type | int
 | Units | percent
@@ -2425,7 +2435,7 @@ otherwise would under the older zfs_mg_alloc_failures facility.
 
 | zfs_mg_noalloc_threshold | Notes
 |---|---
-| Tag | [allocation](#allocation), [fragmentation](#fragmentation), [vdev](#vdev)
+| Tags | [allocation](#allocation), [fragmentation](#fragmentation), [vdev](#vdev)
 | When to change | To force rebalancing as top-level vdevs are added or expanded
 | Data Type | int
 | Units | percent
