@@ -1683,7 +1683,7 @@ operations every [zfs_deadman_checktime_ms](#zfs_deadman_synctime_ms) millisecon
 
 ### zfs_deadman_ziotime_ms
 When an individual I/O takes longer than `zfs_deadman_ziotime_ms` milliseconds, 
-then the operation is considered to be "hung".  If [zfs_deadman_enabled(#zfs_deadman_enabled)
+then the operation is considered to be "hung".  If [zfs_deadman_enabled](#zfs_deadman_enabled)
 is set  then the deadman behaviour is invoked as described by the 
 [zfs_deadman_failmode](#zfs_deadman_failmode) option.
 
