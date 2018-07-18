@@ -1181,7 +1181,7 @@ approximately 1 MiB of hash table per 1 GiB of physical memory with
 | Units | bytes
 | Range | 512 to 16,777,216
 | Default | 8,192
-| Change | Dynamic
+| Change | Prior to zfs module load
 | Versions Affected | all
 
 ### zfs_arc_evict_batch_limit
@@ -2703,12 +2703,20 @@ wait until the next txg.
 Thus, when deleting large files, filling consecutive txgs with deletes/frees, 
 does not throttle other, perhaps more important, writes.
 
+A side effect of this throttle can impact `zfs receive` workloads that contain a 
+large number of frees and the [ignore_hole_birth](#ignore_hole_birth) optimization is
+disabled. The symptom is that the receive workload causes an increase
+in the frequency of txg commits when. Since txg commits also flush data from volatile 
+caches in HDDs to media, HDD performance can be negatively impacted. Also, since
+the frees do not consume much bandwith over the pipe, the pipe can appear to stall.
+Thus the overall progress of receives is slower than expected.
+
 A value of zero will disable this throttle.
 
 | zfs_per_txg_dirty_frees_percent | Notes
 |---|---
 | Tags | [delete](#delete)
-| When to change | See the section "ZFS I/O SCHEDULER"
+| When to change | For `zfs receive` workloads, consider increasing or disabling. See section "ZFS I/O SCHEDULER"
 | Data Type | ulong
 | Units | percent
 | Range | 0 to 100
