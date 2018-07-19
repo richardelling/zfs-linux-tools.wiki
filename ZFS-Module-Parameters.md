@@ -1847,7 +1847,7 @@ writes being committed to the pool.
 | Units | percent
 | Range | 1 to 100
 | Default | 10% of physical RAM
-| Change | Dynamic
+| Change | Prior to zfs module load or a memory hot plug event
 | Versions Affected | v0.6.4 and later
 
 ### zfs_dirty_data_max_max
