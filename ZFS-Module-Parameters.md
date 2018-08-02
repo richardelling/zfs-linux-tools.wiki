@@ -1038,6 +1038,11 @@ This also limits the worst-case time to allocate space.
 When less than this amount of free space exists, most ZPL operations
 (e.g. write, create) return error:no space (ENOSPC).
 
+Changing spa_slop_shift affects the currently loaded ZFS module and 
+all imported pools. spa_slop_shift is not stored on disk. Beware when
+importing full pools on systems with larger spa_slop_shift can lead to
+over-full conditions.
+
 The minimum SPA slop space is limited to 128 MiB. 
 
 | spa_slop_shift | Notes
