@@ -6,8 +6,8 @@
   * [Checksums][Checksums]
   * [ZFS Module Parameters][Module-parameters]
 
-[ZIO-Scheduler]: https://www.github.com/richardelling/zfs-linux-tools/wiki/ZIO-Scheduler
-[Async-write]: https://www.github.com/richardelling/zfs-linux-tools/wiki/Async-Write
-[Transaction-delay]:https://www.github.com/richardelling/zfs-linux-tools/wiki/Transaction-delay
-[Checksums]:https://www.github.com/richardelling/zfs-linux-tools/wiki/Checksums
-[Module-parameters]:https://www.github.com/richardelling/zfs-linux-tools/wiki/ZFS-Module-Parameters
+[ZIO-Scheduler]: https://github.com/zfsonlinux/zfs/wiki/ZIO-Scheduler
+[Async-write]: https://github.com/zfsonlinux/zfs/wiki/Async-Write
+[Transaction-delay]: https://github.com/zfsonlinux/zfs/wiki/ZFS-Transaction-Delay
+[Checksums]: https://github.com/zfsonlinux/zfs/wiki/Checksums
+[Module-parameters]: https://github.com/zfsonlinux/zfs/wiki/ZFS-on-Linux-Module-Parameters
